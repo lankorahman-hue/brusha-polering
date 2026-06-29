@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brusha Polering – Vinduespudser i København</title>
+  <meta name="description" content="Professionel vinduespudsning i København. Miljøvenlig, svanemærket og på cykel. Book online eller bliv ringet op." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue:   #1A4D6E;
+      --blue-light: #2A6D9E;
+      --teal:   #2E8B6F;
+      --teal-light: #3EAB8A;
+      --sky:    #E8F4F0;
+      --cream:  #F8F7F4;
+      --white:  #FFFFFF;
+      --gray:   #6B7280;
+      --dark:   #1C2531;
+      --border: #E2E8E4;
+      --shadow: 0 2px 16px rgba(26,77,110,.08);
+      --radius: 14px;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-head: 'Fraunces', Georgia, serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    /* ── Utility ── */
+    .container { width: 90%; max-width: 1140px; margin: 0 auto; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; border-radius: 50px; font-size: .92rem;
+      font-weight: 600; cursor: pointer; transition: all .22s ease;
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: var(--blue); color: #fff;
+    }
+    .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,77,110,.25); }
+    .btn-outline {
+      background: transparent; color: var(--blue); border-color: var(--blue);
+    }
+    .btn-outline:hover { background: var(--blue); color: #fff; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: var(--teal-light); transform: translateY(-2px); }
+    .section-title-box {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #D6EFE8, #B8E0D4); border-radius: 18px;
+      padding: 14px 26px; margin-bottom: 16px; text-align: center;
+    }
+    .section-title-box.left { align-items: flex-start; text-align: left; }
+    .section-eyebrow {
+      font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--blue);
+    }
+    .section-title {
+      font-family: var(--font-head); font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 400; line-height: 1.2; color: var(--blue); margin: 0;
+    }
+    .section-sub { font-size: 1.05rem; color: var(--gray); max-width: 560px; }
+    .section-sub.center { margin: 0 auto; text-align: center; }
+
+    /* ── Nav ── */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(232,244,240,.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow .3s;
+    }
+    header.scrolled { box-shadow: var(--shadow); }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 110px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-head); font-size: 1.35rem; font-weight: 600;
+      color: var(--blue);
+    }
+    .nav-logo img { height: 90px; width: auto; object-fit: contain; }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+    }
+    .nav-links a {
+      font-size: .9rem; font-weight: 500; color: var(--gray);
+      position: relative; transition: color .2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 2px; background: var(--teal); border-radius: 2px;
+      transition: width .25s;
+    }
+    .nav-links a:hover { color: var(--dark); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { margin-left: 8px; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--dark); border-radius: 2px; transition: all .3s;
+    }
+    .mobile-menu {
+      display: none; flex-direction: column; gap: 0;
+      background: var(--white); border-top: 1px solid var(--border);
+      padding: 12px 0 20px;
+    }
+    .mobile-menu a {
+      padding: 12px 5%; font-weight: 500; color: var(--gray);
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu.open { display: flex; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #EDF4F8 0%, #F0F8F5 60%, #E8F2EE 100%);
+      padding: 80px 0 60px;
+      overflow: hidden; position: relative;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -120px; right: -120px;
+      width: 480px; height: 480px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(46,139,111,.12) 0%, transparent 70%);
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 60px; position: relative;
+    }
+    /* ── Trust strip (feature cards, replaces pill badges) ── */
+    .trust-strip { background: var(--white); padding: 48px 0 88px; position: relative; z-index: 2; }
+    .trust-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .trust-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 20px 22px;
+      display: flex; align-items: center; gap: 14px;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .trust-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(26,77,110,.12); }
+    .trust-card-icon {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 11px;
+      background: var(--sky); display: flex; align-items: center; justify-content: center;
+    }
+    .trust-card-icon svg { width: 22px; height: 22px; }
+    .trust-card-text h5 { font-size: .92rem; font-weight: 600; color: var(--dark); margin-bottom: 2px; }
+    .trust-card-text p { font-size: .8rem; color: var(--gray); }
+    @media (max-width: 900px) {
+      .trust-cards { grid-template-columns: 1fr; margin-top: 24px; }
+      .trust-strip { padding-bottom: 56px; }
+    }
+    .hero h1 {
+      font-family: var(--font-head); font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 400; line-height: 1.15; color: var(--dark); margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: italic; color: var(--teal); }
+    .hero p {
+      font-size: 1.08rem; color: var(--gray); margin-bottom: 36px; max-width: 440px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .hero-trust {
+      margin-top: 48px; display: flex; align-items: center; gap: 14px;
+    }
+    .hero-stars { color: #F59E0B; font-size: 1rem; letter-spacing: 1px; }
+    .hero-trust-text { font-size: .85rem; color: var(--gray); }
+    .hero-trust-text strong { color: var(--dark); }
+    .hero-visual {
+      position: relative; display: flex; justify-content: center; align-items: center;
+    }
+    .hero-illustration {
+      width: 100%; max-width: 420px;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    .bubble {
+      position: absolute; background: #fff; border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 12px 16px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: .82rem; font-weight: 500; white-space: nowrap;
+      animation: pop .5s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    .bubble-1 { top: 10%; left: -10%; animation-delay: .8s; }
+    .bubble-2 { bottom: 18%; right: -8%; animation-delay: 1.2s; }
+    .bubble svg { width: 22px; height: 22px; }
+    @keyframes pop {
+      from { opacity: 0; transform: scale(.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ── Services ── */
+    .services { padding: 96px 0; background: var(--white); }
+    .section-header { margin-bottom: 56px; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 1100px) {
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+    .service-card {
+      background: var(--cream); border-radius: var(--radius);
+      padding: 36px 28px; transition: all .3s ease;
+      border: 1px solid var(--border); position: relative; overflow: hidden;
+      text-align: center; display: flex; flex-direction: column; align-items: center;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(26,77,110,.04), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(26,77,110,.10); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 52px; height: 52px; background: var(--sky);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .service-icon svg { width: 26px; height: 26px; }
+    .service-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; }
+    .service-card p { font-size: .9rem; color: var(--gray); line-height: 1.6; }
+    .service-from {
+      margin-top: 20px; font-weight: 600; color: var(--teal); font-size: .92rem;
+    }
+
+    /* ── Pricing ── */
+    .pricing { padding: 96px 0; background: var(--sky); }
+    .pricing-toggle {
+      display: flex; align-items: center; gap: 0;
+      background: var(--white); border-radius: 50px; padding: 4px;
+      width: fit-content; margin: 32px 0;
+      border: 1px solid var(--border);
+    }
+    .toggle-btn {
+      padding: 10px 28px; border-radius: 50px; font-size: .9rem; font-weight: 500;
+      cursor: pointer; transition: all .25s; border: none; background: none; color: var(--gray);
+    }
+    .toggle-btn.active { background: var(--blue); color: #fff; }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px; margin-top: 16px;
+    }
+    .price-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 36px 28px; border: 2px solid var(--border);
+      transition: all .3s; position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--blue);
+    }
+    .popular-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--blue); color: #fff; font-size: .72rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 4px 16px; border-radius: 20px;
+    }
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(26,77,110,.10); }
+    .price-type { font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--gray); margin-bottom: 8px; }
+    .price-amount { font-family: var(--font-head); font-size: 2.6rem; font-weight: 400; color: var(--dark); line-height: 1; }
+    .price-amount span { font-size: 1rem; font-weight: 400; color: var(--gray); }
+    .price-desc { font-size: .88rem; color: var(--gray); margin: 10px 0 20px; }
+    .price-includes { display: flex; flex-direction: column; gap: 8px; }
+    .price-includes li { display: flex; align-items: flex-start; gap: 8px; font-size: .88rem; }
+    .price-includes li svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; color: var(--teal); }
+    .pricing-note {
+      margin-top: 40px; background: var(--white); border-radius: var(--radius);
+      padding: 20px 28px; border-left: 4px solid var(--teal);
+      font-size: .9rem; color: var(--gray);
+    }
+    .pricing-note strong { color: var(--dark); }
+    .erhverv-section { display: none; }
+    .erhverv-section.active { display: block; }
+    .privat-section.hidden { display: none; }
+
+    /* ── Green / Eco ── */
+    .eco { padding: 96px 0; background: var(--white); }
+    .eco-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .eco-visual {
+      display: flex; justify-content: center;
+      position: relative;
+    }
+    .eco-circle {
+      width: 300px; height: 300px; border-radius: 50%;
+      background: linear-gradient(135deg, #D6EFE8, #B8E0D4);
+      display: flex; align-items: center; justify-content: center;
+      animation: spin-slow 20s linear infinite;
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .eco-center-icon {
+      width: 160px; height: 160px;
+      animation: spin-slow 20s linear infinite reverse;
+    }
+    .eco-content { }
+    .eco-points { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
+    .eco-point {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .eco-point-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: var(--sky); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .eco-point-icon svg { width: 20px; height: 20px; }
+    .eco-point h4 { font-size: .95rem; font-weight: 600; margin-bottom: 4px; }
+    .eco-point p { font-size: .87rem; color: var(--gray); }
+
+    /* ── How it works ── */
+    .how { padding: 96px 0; background: var(--cream); }
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0; margin-top: 56px; position: relative;
+    }
+    .steps::before {
+      content: ''; position: absolute; top: 32px; left: 12%; right: 12%; height: 2px;
+      background: linear-gradient(to right, var(--border), var(--teal), var(--border));
+    }
+    .step {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 0 20px;
+    }
+    .step-num {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--white); border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head); font-size: 1.4rem; font-weight: 600;
+      color: var(--blue); margin-bottom: 20px; position: relative; z-index: 1;
+      box-shadow: var(--shadow); transition: all .3s;
+    }
+    .step:hover .step-num {
+      background: var(--blue); color: #fff; border-color: var(--blue);
+      transform: scale(1.1);
+    }
+    .step h4 { font-size: .98rem; font-weight: 600; margin-bottom: 8px; }
+    .step p { font-size: .87rem; color: var(--gray); }
+
+    /* ── Partners slider ── */
+    .partners { padding: 64px 0; background: var(--white); border-top: 1px solid var(--border); }
+    .partners-label {
+      text-align: center; font-size: .8rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--gray); margin-bottom: 36px;
+    }
+    .slider-track-wrap { overflow: hidden; }
+    .slider-track {
+      display: flex; gap: 48px; align-items: center;
+      animation: scroll 28s linear infinite;
+      width: max-content;
+    }
+    .slider-track:hover { animation-play-state: paused; }
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .partner-logo {
+      display: flex; align-items: center; justify-content: center;
+      height: 44px; opacity: .55; transition: opacity .3s; flex-shrink: 0;
+    }
+    .partner-logo:hover { opacity: 1; }
+    .partner-logo svg { height: 38px; width: auto; }
+    .partner-logo span {
+      font-family: var(--font-head); font-size: 1.1rem; font-weight: 600;
+      color: var(--gray); letter-spacing: .02em; white-space: nowrap;
+    }
+
+    /* ── Reviews ── */
+    .reviews { padding: 96px 0; background: var(--sky); }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; margin-top: 48px;
+    }
+    .review-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 28px; border: 1px solid var(--border);
+      transition: transform .3s; display: flex; flex-direction: column; gap: 14px;
+    }
+    .review-card:hover { transform: translateY(-4px); }
+    .review-stars { color: #F59E0B; font-size: .95rem; }
+    .review-text { font-size: .9rem; color: var(--gray); line-height: 1.65; font-style: italic; }
+    .reviewer { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+    .reviewer-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--blue); display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; font-weight: 600; color: #fff; flex-shrink: 0;
+    }
+    .reviewer-name { font-size: .88rem; font-weight: 600; }
+    .reviewer-loc { font-size: .78rem; color: var(--gray); }
+
+    /* ── Booking ── */
+    .booking { padding: 96px 0; background: var(--white); }
+    .booking-inner {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; align-items: start;
+    }
+    .booking-info { }
+    .booking-contact { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+    .contact-item { display: flex; align-items: center; gap: 14px; }
+    .contact-item svg { width: 20px; height: 20px; color: var(--teal); flex-shrink: 0; }
+    .contact-item p { font-size: .92rem; }
+    .contact-item strong { display: block; font-size: .8rem; color: var(--gray); font-weight: 400; }
+    /* Form */
+    .booking-form { background: var(--cream); border-radius: 20px; padding: 40px; border: 1px solid var(--border); }
+    .form-type-toggle {
+      display: flex; gap: 10px; margin-bottom: 28px;
+    }
+    .type-btn {
+      flex: 1; padding: 11px; border-radius: 10px; font-size: .88rem; font-weight: 600;
+      cursor: pointer; transition: all .2s; border: 2px solid var(--border);
+      background: var(--white); color: var(--gray); display: flex; align-items: center;
+      justify-content: center; gap: 8px;
+    }
+    .type-btn.active { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .form-group { margin-bottom: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; font-size: .82rem; font-weight: 600; margin-bottom: 6px; color: var(--dark); }
+    input, select, textarea {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: .9rem; font-family: inherit;
+      background: var(--white); color: var(--dark); transition: border-color .2s;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue); }
+    textarea { min-height: 90px; resize: vertical; }
+    .form-check { display: flex; align-items: flex-start; gap: 10px; margin-top: 6px; }
+    .form-check input[type=checkbox] { width: auto; margin-top: 3px; accent-color: var(--blue); }
+    .form-check label { font-size: .82rem; color: var(--gray); font-weight: 400; cursor: pointer; }
+    .form-submit { width: 100%; margin-top: 8px; padding: 14px; font-size: 1rem; }
+    .erhverv-fields { display: none; }
+    .erhverv-fields.show { display: block; }
+    .address-suggestions {
+      position: absolute; top: 100%; left: 0; right: 0; z-index: 50;
+      background: var(--white); border: 1.5px solid var(--border); border-top: none;
+      border-radius: 0 0 10px 10px; box-shadow: var(--shadow);
+      max-height: 220px; overflow-y: auto; display: none;
+    }
+    .address-suggestions.show { display: block; }
+    .address-suggestion-item {
+      padding: 10px 14px; font-size: .87rem; cursor: pointer; color: var(--dark);
+      border-bottom: 1px solid var(--border);
+    }
+    .address-suggestion-item:last-child { border-bottom: none; }
+    .address-suggestion-item:hover, .address-suggestion-item.active {
+      background: var(--sky); color: var(--blue);
+    }
+    .form-success {
+      display: none; text-align: center; padding: 32px;
+    }
+    .form-success.show { display: block; }
+    .form-success svg { width: 56px; height: 56px; color: var(--teal); margin: 0 auto 16px; }
+    .form-success h3 { font-family: var(--font-head); font-size: 1.5rem; margin-bottom: 8px; }
+    .form-success p { font-size: .9rem; color: var(--gray); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,.7);
+      padding: 60px 0 32px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px;
+    }
+    .footer-brand { }
+    .footer-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-head); font-size: 1.3rem; font-weight: 600;
+      color: #fff; margin-bottom: 14px;
+    }
+    .footer-brand p { font-size: .88rem; line-height: 1.7; max-width: 280px; }
+    .footer-col h5 { font-size: .88rem; font-weight: 600; color: #fff; margin-bottom: 14px; letter-spacing: .04em; }
+    .footer-col a {
+      display: block; font-size: .86rem; margin-bottom: 10px;
+      transition: color .2s;
+    }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .82rem; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-swan {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.06); border-radius: 30px; padding: 6px 14px;
+      font-size: .78rem; color: rgba(255,255,255,.6);
+    }
+
+    /* ── Scroll animations ── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-visual { display: none; }
+      .hero p { margin: 0 auto 36px; }
+      .hero-trust { justify-content: center; }
+      .eco-inner { grid-template-columns: 1fr; }
+      .eco-visual { display: none; }
+      .booking-inner { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .steps::before { display: none; }
+    }
+    @media (max-width: 560px) {
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header id="header">
+  <nav>
+    <a class="nav-logo" href="#">
+      <img src="Billeder til Brusha polering/brusha_logo.png" alt="Brusha Polering logo" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#ydelser">Ydelser</a></li>
+      <li><a href="#priser">Priser</a></li>
+      <li><a href="#om-os">Miljø</a></li>
+      <li><a href="#booking">Kontakt</a></li>
+    </ul>
+    <a class="btn btn-primary nav-cta" href="#booking">Book nu</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#ydelser">Ydelser</a>
+    <a href="#priser">Priser</a>
+    <a href="#om-os">Miljø & Om os</a>
+    <a href="#anmeldelser">Anmeldelser</a>
+    <a href="#booking">Book / Kontakt</a>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <h1>Vinduerne <em>glitrende</em> rene – til dig og din by</h1>
+      <p>Professionel vinduespudsning i København. Vi ankommer på cykel, bruger svanemærkede midler og efterlader ingen CO₂-aftryk – kun skinnende ruder.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#booking">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book en tid
+        </a>
+        <a class="btn btn-outline" href="#priser">Se priser</a>
+      </div>
+    </div>
+
+    <!-- Hero illustration -->
+    <div class="hero-visual">
+      <svg class="hero-illustration" viewBox="0 0 440 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background circle -->
+        <circle cx="220" cy="200" r="170" fill="#D8EEE8" opacity=".5"/>
+        <!-- Window frame -->
+        <rect x="100" y="60" width="240" height="260" rx="12" fill="#fff" stroke="#B8D8E8" stroke-width="2"/>
+        <!-- Window panes -->
+        <line x1="220" y1="60" x2="220" y2="320" stroke="#C8DFE8" stroke-width="2"/>
+        <line x1="100" y1="190" x2="340" y2="190" stroke="#C8DFE8" stroke-width="2"/>
+        <!-- Sparkle left pane -->
+        <path d="M160 125 L163 115 L166 125 L176 128 L166 131 L163 141 L160 131 L150 128 Z" fill="#2E8B6F" opacity=".8"/>
+        <path d="M145 155 L147 149 L149 155 L155 157 L149 159 L147 165 L145 159 L139 157 Z" fill="#2E8B6F" opacity=".5"/>
+        <!-- Sparkle right pane -->
+        <path d="M275 100 L278 90 L281 100 L291 103 L281 106 L278 116 L275 106 L265 103 Z" fill="#1A4D6E" opacity=".6"/>
+        <!-- Person + squeegee -->
+        <circle cx="220" cy="355" r="22" fill="#1A4D6E"/>
+        <rect x="210" y="330" width="5" height="55" rx="2.5" fill="#1A4D6E"/>
+        <!-- Squeegee head -->
+        <rect x="198" y="316" width="48" height="10" rx="4" fill="#2E8B6F"/>
+        <rect x="199" y="317" width="46" height="6" rx="3" fill="#3EAB8A" opacity=".7"/>
+        <!-- Arm -->
+        <path d="M220 335 L213 320" stroke="#1A4D6E" stroke-width="5" stroke-linecap="round"/>
+        <!-- Water streak -->
+        <path d="M198 328 Q220 336 246 328" stroke="#A8D8E8" stroke-width="1.5" stroke-dasharray="4 3" opacity=".8"/>
+        <!-- Bicycle outline below -->
+        <g transform="translate(100 340)" opacity=".15">
+          <circle cx="30" cy="30" r="24" stroke="#1A4D6E" stroke-width="3" fill="none"/>
+          <circle cx="90" cy="30" r="24" stroke="#1A4D6E" stroke-width="3" fill="none"/>
+          <path d="M30 30 L55 10 L90 30" stroke="#1A4D6E" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M55 10 L60 30" stroke="#1A4D6E" stroke-width="2.5" fill="none"/>
+          <circle cx="55" cy="10" r="5" fill="#1A4D6E"/>
+        </g>
+        <!-- Clean streak animation hint -->
+        <path d="M105 75 Q220 68 335 75" stroke="url(#grad1)" stroke-width="3" stroke-linecap="round" opacity=".4">
+          <animate attributeName="stroke-dashoffset" from="300" to="0" dur="2s" repeatCount="indefinite"/>
+        </path>
+        <defs>
+          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#2E8B6F" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#2E8B6F" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#2E8B6F" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="bubble bubble-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6F" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Svanemærket produkt
+      </div>
+      <div class="bubble bubble-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1A4D6E" stroke-width="2.2" stroke-linecap="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><path d="M15 17.5h-6M18.5 14l-1-5H14L12 4H9L7 9H4l-1 5"/></svg>
+        Ankommer på cykel
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST STRIP ── -->
+<section class="trust-strip">
+  <div class="container">
+    <div class="trust-cards">
+      <div class="trust-card reveal">
+        <div class="trust-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6F" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="trust-card-text">
+          <h5>Svanemærket</h5>
+          <p>Certificeret miljøvenlige midler</p>
+        </div>
+      </div>
+      <div class="trust-card reveal reveal-delay-1">
+        <div class="trust-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6F" stroke-width="2"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><path d="M15 17.5h-6M18.5 14l-1-5H14L12 4H9L7 9H4l-1 5"/></svg>
+        </div>
+        <div class="trust-card-text">
+          <h5>Kommer på cykel</h5>
+          <p>Ingen CO₂-udledning fra transport</p>
+        </div>
+      </div>
+      <div class="trust-card reveal reveal-delay-2">
+        <div class="trust-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1A4D6E" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="trust-card-text">
+          <h5>København</h5>
+          <p>Vi betjener hele byen og omegn</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="services" id="ydelser">
+  <div class="container">
+    <div class="section-header" style="text-align:center;">
+      <div class="section-title-box reveal">
+        <span class="section-eyebrow">Vores ydelser</span>
+        <h2 class="section-title">Alt til dine vinduer</h2>
+      </div>
+      <p class="section-sub center reveal reveal-delay-1">Vi tilbyder professionel vinduespudsning til både private og erhverv i hele København – altid pålideligt og til aftalt tid.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <!-- Window icon -->
+          <svg viewBox="0 0 26 26" fill="none" stroke="#1A4D6E" stroke-width="2" stroke-linecap="round">
+            <rect x="2" y="2" width="22" height="22" rx="3"/>
+            <line x1="13" y1="2" x2="13" y2="24"/>
+            <line x1="2" y1="13" x2="24" y2="13"/>
+          </svg>
+        </div>
+        <h3>Udvendig vinduespudsning</h3>
+        <p>Alle vinduer poleres med afdesmittede vand og svanemærkede midler for et spejlblankt resultat uden striber.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">
+          <!-- Indoor icon -->
+          <svg viewBox="0 0 26 26" fill="none" stroke="#2E8B6F" stroke-width="2" stroke-linecap="round">
+            <rect x="2" y="2" width="22" height="22" rx="3"/>
+            <line x1="13" y1="2" x2="13" y2="24"/>
+            <line x1="2" y1="13" x2="24" y2="13"/>
+            <path d="M5 5 L11 11 M15 5 L21 11 M5 17 L11 23 M15 17 L21 23" stroke-width="1.5" opacity=".5"/>
+          </svg>
+        </div>
+        <h3>Ind- og udvendig<br>pudsning</h3>
+        <p>Komplet rengøring af vinduer på begge sider – inkl. karme og bundkarme for det helt færdige look.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">
+          <!-- Inside-only icon -->
+          <svg viewBox="0 0 26 26" fill="none" stroke="#2E8B6F" stroke-width="2" stroke-linecap="round">
+            <rect x="2" y="2" width="22" height="22" rx="3"/>
+            <line x1="13" y1="2" x2="13" y2="24"/>
+            <line x1="2" y1="13" x2="24" y2="13"/>
+            <path d="M5 5 L11 11 M15 5 L21 11 M5 17 L11 23 M15 17 L21 23" stroke-width="1.5" opacity=".5"/>
+            <circle cx="13" cy="13" r="3" fill="#2E8B6F" opacity=".3"/>
+          </svg>
+        </div>
+        <h3>Indvendig pudsning</h3>
+        <p>Ideel hvis udvendig side er svær at tilgå, eller du bare ønsker rene ruder set fra stuen. Hurtigt og uden ekstern adgang.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon">
+          <!-- Building icon -->
+          <svg viewBox="0 0 26 26" fill="none" stroke="#1A4D6E" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="3" width="20" height="20" rx="2"/>
+            <rect x="7" y="7" width="4" height="4"/>
+            <rect x="15" y="7" width="4" height="4"/>
+            <rect x="7" y="15" width="4" height="4"/>
+            <rect x="15" y="15" width="4" height="4"/>
+          </svg>
+        </div>
+        <h3>Erhvervs-<br>vinduespudsning</h3>
+        <p>Faste aftaler for kontorer, butikker og boligforeninger. Vi tilpasser intervaller og fakturering til jeres behov.</p>
+      </div>
+
+      <div class="service-card reveal reveal-delay-4">
+        <div class="service-icon">
+          <!-- Calendar icon -->
+          <svg viewBox="0 0 26 26" fill="none" stroke="#2E8B6F" stroke-width="2" stroke-linecap="round">
+            <rect x="2" y="4" width="22" height="20" rx="2"/>
+            <line x1="2" y1="10" x2="24" y2="10"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="18" y1="2" x2="18" y2="6"/>
+            <circle cx="13" cy="17" r="3"/>
+          </svg>
+        </div>
+        <h3>Abonnement</h3>
+        <p>Tilmeld dig en fast aftale – ugentligt, månedligt eller kvartalsvist. Ingen overraskelser, altid rene vinduer.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="pricing" id="priser">
+  <div class="container">
+    <div class="section-header" style="text-align:center;">
+      <div class="section-title-box reveal">
+        <span class="section-eyebrow">Priser</span>
+        <h2 class="section-title">Gennemsigtige priser – ingen overraskelser</h2>
+      </div>
+      <p class="section-sub center reveal reveal-delay-1">Alle priser er inkl. moms. Endelig pris beregnes ud fra din adresse og antal vinduer.</p>
+    </div>
+
+    <div class="pricing-toggle">
+      <button class="toggle-btn active" id="btn-privat" onclick="switchPricing('privat')">Privat</button>
+      <button class="toggle-btn" id="btn-erhverv" onclick="switchPricing('erhverv')">Erhverv</button>
+    </div>
+
+    <!-- Privat prices -->
+    <div class="privat-section" id="privat-pricing">
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <div class="price-type">Lejlighed</div>
+          <div class="price-amount">150 <span>kr./besøg</span></div>
+          <div class="price-desc">Udvendig pudsning af alle vinduer</div>
+          <ul class="price-includes">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Op til 8 vinduesflader
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Svanemærket produkt
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              SMS-bekræftelse
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Betaling via MobilePay
+            </li>
+          </ul>
+        </div>
+
+        <div class="price-card reveal reveal-delay-1">
+          <div class="price-type">Villa – 1 plan</div>
+          <div class="price-amount">175 <span>kr./besøg</span></div>
+          <div class="price-desc">Udvendig pudsning, én etage</div>
+          <ul class="price-includes">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Op til 12 vinduesflader
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Svanemærket produkt
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Karme og bundkarme incl.
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Frit tidsvalg
+            </li>
+          </ul>
+        </div>
+
+        <div class="price-card reveal reveal-delay-2">
+          <div class="price-type">Villa – 2 plan</div>
+          <div class="price-amount">225 <span>kr./besøg</span></div>
+          <div class="price-desc">Udvendig pudsning, to etager</div>
+          <ul class="price-includes">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Op til 20 vinduesflader
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Svanemærket produkt
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Inkl. ovenlysvinduer
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Frit tidsvalg
+            </li>
+          </ul>
+        </div>
+
+        <div class="price-card reveal reveal-delay-3">
+          <div class="price-type">Abonnement</div>
+          <div class="price-amount">120 <span>kr./besøg</span></div>
+          <div class="price-desc">Fast aftale – månedligt besøg</div>
+          <ul class="price-includes">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Spar op til 20 %
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Automatisk planlægning
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              SMS-påmindelser
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Nem opsigelse
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Erhverv prices -->
+    <div class="erhverv-section" id="erhverv-pricing">
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <div class="price-type">Butik / Kontor</div>
+          <div class="price-amount">299 <span>kr./besøg</span></div>
+          <div class="price-desc">Op til 20 m² facaderuder</div>
+          <ul class="price-includes">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Ind- og udvendigt</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Faktura tilgængeligt</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Fast ugentlig aftale</li>
+          </ul>
+        </div>
+        <div class="price-card reveal reveal-delay-1">
+          <div class="price-type">Erhvervsaftale</div>
+          <div class="price-amount">Fra 599 <span>kr./mdr.</span></div>
+          <div class="price-desc">Tilpasset jeres behov og areal</div>
+          <ul class="price-includes">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Skræddersyet besøgsplan</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Fast kontaktperson</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Faktura og EAN</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Prioriteret respons</li>
+          </ul>
+        </div>
+        <div class="price-card reveal reveal-delay-2">
+          <div class="price-type">Boligforening</div>
+          <div class="price-amount">Tilbud</div>
+          <div class="price-desc">Gratis besigtigelse og tilbud</div>
+          <ul class="price-includes">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Alle etager</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Sæsonaftaler</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Konkurrencedygtig pris</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pricing-note reveal">
+        <strong>Erhverv:</strong> Alle priser er ekskl. moms. Vi tilbyder gratis besigtigelse og et uforpligtende tilbud. Ring på <strong>+45 XX XX XX XX</strong> eller udfyld kontaktformularen nedenfor.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ECO / GREEN ── -->
+<section class="eco" id="om-os">
+  <div class="container eco-inner">
+
+    <div class="eco-visual">
+      <div class="eco-circle">
+        <svg class="eco-center-icon" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bicycle -->
+          <circle cx="50" cy="105" r="28" stroke="#1A4D6E" stroke-width="6" fill="none"/>
+          <circle cx="110" cy="105" r="28" stroke="#1A4D6E" stroke-width="6" fill="none"/>
+          <path d="M50 105 L75 65 L110 105" stroke="#1A4D6E" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M75 65 L80 105" stroke="#1A4D6E" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="75" cy="65" r="8" fill="#2E8B6F"/>
+          <path d="M65 65 L85 65" stroke="#1A4D6E" stroke-width="4" stroke-linecap="round"/>
+          <!-- Bucket on back -->
+          <rect x="88" y="48" width="20" height="24" rx="3" fill="#2E8B6F" opacity=".8"/>
+          <path d="M90 48 Q98 40 106 48" stroke="#2E8B6F" stroke-width="3" fill="none"/>
+          <!-- Sparkle -->
+          <path d="M128 38 L130 30 L132 38 L140 40 L132 42 L130 50 L128 42 L120 40 Z" fill="#2E8B6F" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="eco-content">
+      <div class="section-title-box left reveal">
+        <span class="section-eyebrow">Miljø & Værdier</span>
+        <h2 class="section-title">Ren samvittighed – ikke bare rene ruder</h2>
+      </div>
+      <p class="section-sub reveal reveal-delay-1" style="margin-bottom: 0;">Vi tror på, at man godt kan drive en professionel virksomhed og stadig tage ansvar for miljøet. Det er ikke bare ord – det er den måde vi arbejder på, hver dag.</p>
+
+      <div class="eco-points">
+        <div class="eco-point reveal">
+          <div class="eco-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6F" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 2a10 10 0 0 1 0 20"/>
+              <path d="M2 12h10"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Nul CO₂ på transport</h4>
+            <p>Vi ankommer altid på cykel. Ingen varebil, ingen parkering, ingen udledning – bare dig og de blanke ruder.</p>
+          </div>
+        </div>
+
+        <div class="eco-point reveal reveal-delay-1">
+          <div class="eco-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6F" stroke-width="2.2" stroke-linecap="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Svanemærkede midler</h4>
+            <p>Vi bruger udelukkende Svanemærkede rengøringsmidler – certificeret miljøvenlige og skånsomme mod dine rammer.</p>
+          </div>
+        </div>
+
+        <div class="eco-point reveal reveal-delay-2">
+          <div class="eco-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6F" stroke-width="2.2" stroke-linecap="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Lokal og personlig</h4>
+            <p>Du møder altid den samme person. Vi kender din adresse, dine vinduer og dine præferencer – som en god nabo.</p>
+          </div>
+        </div>
+
+        <div class="eco-point reveal reveal-delay-3">
+          <div class="eco-point-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6F" stroke-width="2.2" stroke-linecap="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Støtter lokalt fællesskab</h4>
+            <p>Vi samarbejder med lokale boligforeninger og virksomheder i nabolaget – og holder pengene i København.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how">
+  <div class="container">
+    <div class="section-header" style="text-align:center;">
+      <div class="section-title-box reveal">
+        <span class="section-eyebrow">Sådan fungerer det</span>
+        <h2 class="section-title">Fra booking til blanke ruder</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h4>Book online eller ring</h4>
+        <p>Udfyld formularen herunder eller giv os et kald. Du vælger selv tidspunkt.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num">2</div>
+        <h4>Vi bekræfter via SMS</h4>
+        <p>Du modtager en bekræftelse med tidspunkt og pris – ingen skjulte gebyrer.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num">3</div>
+        <h4>Vi ankommer på cykel</h4>
+        <p>Til aftalt tid møder vi op, fuldstændig udstyret og klar til arbejdet.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num">4</div>
+        <h4>Betal og nyd udsigten</h4>
+        <p>Betal nemt via MobilePay, kort eller bank. Så enkelt er det.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PARTNERS SLIDER ── -->
+<section class="partners">
+  <div class="container">
+    <p class="partners-label">Samarbejder og betroede af</p>
+  </div>
+  <div class="slider-track-wrap">
+    <div class="slider-track">
+      <!-- Set 1 -->
+      <div class="partner-logo"><span>Nørrebro IF</span></div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="116" height="40" rx="8" stroke="#B0BEC5" stroke-width="2"/>
+          <text x="60" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#607D8B">AB Parken</text>
+        </svg>
+      </div>
+      <div class="partner-logo"><span>Frederiksberg Ejendomme</span></div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="116" height="40" rx="8" stroke="#B0BEC5" stroke-width="2"/>
+          <text x="60" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#607D8B">DEAS A/S</text>
+        </svg>
+      </div>
+      <div class="partner-logo"><span>Café Blend</span></div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 140 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="136" height="40" rx="8" stroke="#B0BEC5" stroke-width="2"/>
+          <text x="70" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#607D8B">Vesterbro BF</text>
+        </svg>
+      </div>
+      <div class="partner-logo"><span>Hotel Nimb</span></div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 140 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="136" height="40" rx="8" stroke="#B0BEC5" stroke-width="2"/>
+          <text x="70" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#607D8B">Østerbro Living</text>
+        </svg>
+      </div>
+      <div class="partner-logo"><span>Grønttorvet</span></div>
+      <!-- Set 2 (duplicate for seamless loop) -->
+      <div class="partner-logo"><span>Nørrebro IF</span></div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="116" height="40" rx="8" stroke="#B0BEC5" stroke-width="2"/>
+          <text x="60" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#607D8B">AB Parken</text>
+        </svg>
+      </div>
+      <div class="partner-logo"><span>Frederiksberg Ejendomme</span></div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="116" height="40" rx="8" stroke="#B0BEC5" stroke-width="2"/>
+          <text x="60" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#607D8B">DEAS A/S</text>
+        </svg>
+      </div>
+      <div class="partner-logo"><span>Café Blend</span></div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 140 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="136" height="40" rx="8" stroke="#B0BEC5" stroke-width="2"/>
+          <text x="70" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#607D8B">Vesterbro BF</text>
+        </svg>
+      </div>
+      <div class="partner-logo"><span>Hotel Nimb</span></div>
+      <div class="partner-logo">
+        <svg viewBox="0 0 140 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="136" height="40" rx="8" stroke="#B0BEC5" stroke-width="2"/>
+          <text x="70" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#607D8B">Østerbro Living</text>
+        </svg>
+      </div>
+      <div class="partner-logo"><span>Grønttorvet</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── BOOKING ── -->
+<section class="booking" id="booking">
+  <div class="container booking-inner">
+
+    <div class="booking-info">
+      <div style="text-align:center;">
+        <div class="section-title-box reveal">
+          <span class="section-eyebrow">Book en tid</span>
+          <h2 class="section-title">Klar til rene vinduer?</h2>
+        </div>
+      </div>
+      <p class="section-sub reveal reveal-delay-1">Book din tid online – vi svarer inden for 2 timer på hverdage. Eller ring direkte, så finder vi en tid med det samme.</p>
+
+      <div class="booking-contact">
+        <div class="contact-item reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.64 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l.98-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <p>
+            <strong>Telefon</strong>
+            +45 27 85 89 38
+          </p>
+        </div>
+        <div class="contact-item reveal reveal-delay-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <p>
+            <strong>E-mail</strong>
+            Marko@brusha.dk
+          </p>
+        </div>
+        <div class="contact-item reveal reveal-delay-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/></svg>
+          <p>
+            <strong>Betjeningsområde</strong>
+            Hele København & Frederiksberg
+          </p>
+        </div>
+        <div class="contact-item reveal reveal-delay-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <p>
+            <strong>Åbningstider</strong>
+            Man–Fre: 07:00–18:00 · Lør: 08:00–14:00
+          </p>
+        </div>
+      </div>
+
+      <!-- Swan & eco mini-cards -->
+      <div class="trust-cards" style="grid-template-columns: 1fr; margin-top: 32px; gap: 12px;">
+        <div class="trust-card">
+          <div class="trust-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6F" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="trust-card-text">
+            <h5>Svanemærket</h5>
+            <p>Certificeret miljøvenlige produkter</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6F" stroke-width="2"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><path d="M15 17.5h-6M18.5 14l-1-5H14L12 4H9L7 9H4l-1 5"/></svg>
+          </div>
+          <div class="trust-card-text">
+            <h5>Ankommer på cykel</h5>
+            <p>CO₂-neutral transport, hver gang</p>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2E8B6F" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="trust-card-text">
+            <h5>Lokal virksomhed</h5>
+            <p>Forankret i København</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="booking-form reveal">
+      <div id="bookingFormWrapper">
+        <div class="form-type-toggle">
+          <button class="type-btn active" id="typePrivat" onclick="switchType('privat')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Privat
+          </button>
+          <button class="type-btn" id="typeErhverv" onclick="switchType('erhverv')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            Erhverv
+          </button>
+        </div>
+
+        <form id="bookingForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Fornavn</label>
+              <input type="text" id="fname" placeholder="Dit fornavn" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Efternavn</label>
+              <input type="text" id="lname" placeholder="Dit efternavn" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Telefon</label>
+            <input type="tel" id="phone" placeholder="+45 XX XX XX XX" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="din@email.dk" required />
+          </div>
+
+          <div class="form-group" style="position:relative;">
+            <label for="address">Adresse</label>
+            <input type="text" id="address" placeholder="Begynd at skrive din adresse…" autocomplete="off" required />
+            <div id="addressSuggestions" class="address-suggestions"></div>
+          </div>
+
+          <!-- Erhverv fields -->
+          <div class="erhverv-fields" id="erhvervFields">
+            <div class="form-group">
+              <label for="company">Virksomhedsnavn</label>
+              <input type="text" id="company" placeholder="Firmanavn A/S" />
+            </div>
+            <div class="form-group">
+              <label for="cvr">CVR-nummer</label>
+              <input type="text" id="cvr" placeholder="12 34 56 78" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="windowCount">Antal vinduer</label>
+              <input type="number" id="windowCount" min="1" placeholder="f.eks. 8" />
+            </div>
+            <div class="form-group">
+              <label for="windowType">Type af vinduer</label>
+              <select id="windowType">
+                <option value="">Vælg type…</option>
+                <option>Almindelige vinduer (1 lag glas)</option>
+                <option>Termoruder (dobbeltglas)</option>
+                <option>Vinduer med mellemrude/sprosser</option>
+                <option>Forsatsvinduer</option>
+                <option>Ovenlysvinduer</option>
+                <option>Blandet / ved ikke</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="service">Ydelse</label>
+              <select id="service">
+                <option value="">Vælg ydelse…</option>
+                <option>Udvendig pudsning</option>
+                <option>Indvendig pudsning</option>
+                <option>Ind- og udvendig pudsning</option>
+                <option>Abonnement</option>
+                <option>Erhvervsaftale</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="preferred">Ønsket tidspunkt</label>
+              <input type="date" id="preferred" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Besked (valgfrit)</label>
+            <textarea id="message" placeholder="Beskriv evt. særlige forhold, etage, svært tilgængelige vinduer osv."></textarea>
+          </div>
+
+          <div class="form-check">
+            <input type="checkbox" id="callback" />
+            <label for="callback">Jeg vil gerne ringes op i stedet for at booke direkte</label>
+          </div>
+
+          <div class="form-check">
+            <input type="checkbox" id="consent" required />
+            <label for="consent">Jeg accepterer, at mine oplysninger behandles iht. <a href="#" style="color:var(--blue); text-decoration:underline;">privatlivspolitikken</a></label>
+          </div>
+
+          <button type="submit" class="btn btn-teal form-submit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send booking
+          </button>
+        </form>
+      </div>
+
+      <div class="form-success" id="formSuccess">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <h3>Tak for din henvendelse!</h3>
+        <p>Vi vender tilbage inden for 2 timer på hverdage. Tjek evt. din SMS eller e-mail for bekræftelse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="Billeder til Brusha polering/brusha_logo.png" alt="Brusha Polering logo" style="height:60px; width:auto;" />
+        </div>
+        <p>Professionel, miljøvenlig vinduespudsning i København. Svanemærket, på cykel og altid til aftalt tid.</p>
+        <div style="margin-top:20px; display:flex; gap:12px;">
+          <a href="#" style="color:rgba(255,255,255,.5); transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.5)'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" style="color:rgba(255,255,255,.5); transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.5)'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Ydelser</h5>
+        <a href="#ydelser">Udvendig pudsning</a>
+        <a href="#ydelser">Ind- og udvendig</a>
+        <a href="#ydelser">Erhvervsaftale</a>
+        <a href="#ydelser">Abonnement</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Information</h5>
+        <a href="#priser">Priser</a>
+        <a href="#om-os">Om os & Miljø</a>
+        <a href="#">Privatlivspolitik</a>
+        <a href="#">Servicevilkår</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Kontakt</h5>
+        <a href="tel:+4527858938">+45 27 85 89 38</a>
+        <a href="mailto:Marko@brusha.dk">Marko@brusha.dk</a>
+        <a href="#booking">Book online</a>
+        <a href="#">Servicevilkår</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Brusha Polering – Vinduespudsning i København</span>
+      <div class="footer-swan">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Svanemærket · CO₂-neutral transport
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── SCRIPTS ── -->
+<script>
+  // Sticky header shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Hamburger
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+  document.querySelectorAll('#mobileMenu a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Pricing toggle
+  function switchPricing(type) {
+    document.getElementById('btn-privat').classList.toggle('active', type === 'privat');
+    document.getElementById('btn-erhverv').classList.toggle('active', type === 'erhverv');
+    document.getElementById('privat-pricing').style.display = type === 'privat' ? '' : 'none';
+    document.getElementById('erhverv-pricing').style.display = type === 'erhverv' ? 'block' : 'none';
+  }
+  // init
+  document.getElementById('erhverv-pricing').style.display = 'none';
+
+  // Booking type toggle
+  function switchType(type) {
+    document.getElementById('typePrivat').classList.toggle('active', type === 'privat');
+    document.getElementById('typeErhverv').classList.toggle('active', type === 'erhverv');
+    const ef = document.getElementById('erhvervFields');
+    ef.classList.toggle('show', type === 'erhverv');
+    // also update service default
+    const sel = document.getElementById('service');
+    if (type === 'erhverv') {
+      sel.querySelector('option[value=""]').textContent = 'Vælg erhvervsydelse…';
+    } else {
+      sel.querySelector('option[value=""]').textContent = 'Vælg ydelse…';
+    }
+  }
+
+  // Form submit
+  function submitForm(e) {
+    e.preventDefault();
+    document.getElementById('bookingFormWrapper').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  }
+
+  // Set min date for date picker
+  const dp = document.getElementById('preferred');
+  if (dp) {
+    const today = new Date();
+    dp.min = today.toISOString().split('T')[0];
+  }
+
+  // Address autocomplete (Danish official address register - Dataforsyningen/DAWA)
+  const addressInput = document.getElementById('address');
+  const suggestionsBox = document.getElementById('addressSuggestions');
+  let addressDebounce;
+  let activeIndex = -1;
+
+  addressInput.addEventListener('input', () => {
+    clearTimeout(addressDebounce);
+    const query = addressInput.value.trim();
+    activeIndex = -1;
+    if (query.length < 3) {
+      suggestionsBox.classList.remove('show');
+      suggestionsBox.innerHTML = '';
+      return;
+    }
+    addressDebounce = setTimeout(() => fetchAddressSuggestions(query), 250);
+  });
+
+  async function fetchAddressSuggestions(query) {
+    try {
+      const res = await fetch('https://api.dataforsyningen.dk/autocomplete?q=' + encodeURIComponent(query) + '&fuzzy=&type=adresse');
+      const data = await res.json();
+      renderSuggestions(data);
+    } catch (err) {
+      suggestionsBox.classList.remove('show');
+    }
+  }
+
+  function renderSuggestions(items) {
+    if (!items || items.length === 0) {
+      suggestionsBox.classList.remove('show');
+      suggestionsBox.innerHTML = '';
+      return;
+    }
+    suggestionsBox.innerHTML = items.map((item, i) =>
+      `<div class="address-suggestion-item" data-index="${i}">${item.tekst}</div>`
+    ).join('');
+    suggestionsBox.classList.add('show');
+
+    suggestionsBox.querySelectorAll('.address-suggestion-item').forEach((el) => {
+      el.addEventListener('click', () => {
+        addressInput.value = items[el.dataset.index].tekst;
+        suggestionsBox.classList.remove('show');
+        suggestionsBox.innerHTML = '';
+      });
+    });
+  }
+
+  addressInput.addEventListener('keydown', (e) => {
+    const optionEls = suggestionsBox.querySelectorAll('.address-suggestion-item');
+    if (!optionEls.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIndex = Math.min(activeIndex + 1, optionEls.length - 1);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIndex = Math.max(activeIndex - 1, 0);
+    } else if (e.key === 'Enter' && activeIndex > -1) {
+      e.preventDefault();
+      optionEls[activeIndex].click();
+      return;
+    } else {
+      return;
+    }
+    optionEls.forEach(el => el.classList.remove('active'));
+    optionEls[activeIndex].classList.add('active');
+    optionEls[activeIndex].scrollIntoView({ block: 'nearest' });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!addressInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+      suggestionsBox.classList.remove('show');
+    }
+  });
+</script>
+</body>
+</html>
